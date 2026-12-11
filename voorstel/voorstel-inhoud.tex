@@ -6,7 +6,20 @@
 \definecolor{kleurhoofdvraag}{RGB}{178,230,178}
 \definecolor{kleurdvprobleem}{RGB}{179,212,247}
 \definecolor{kleurdvoplossing}{RGB}{250,205,160}
-\newcommand{\kleurblok}[1]{\mdfsetup{backgroundcolor=#1,linewidth=0pt,innerleftmargin=4pt,innerrightmargin=4pt,innertopmargin=3pt,innerbottommargin=3pt,skipabove=6pt,skipbelow=6pt}}
+\makeatletter
+\@ifundefined{mdframed}{%
+  % Sjabloon voor de bachelorproef (geen mdframed): kleurblok met een gewone box
+  \newsavebox{\kleurbox}
+  \newcommand{\kleurblok}[1]{\def\kleurnu{#1}}
+  \newenvironment{kleurkader}{%
+    \par\noindent\begin{lrbox}{\kleurbox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}}{%
+    \end{minipage}\end{lrbox}\colorbox{\kleurnu}{\usebox{\kleurbox}}\par\medskip}%
+}{%
+  % Voorstelsjabloon (mdframed beschikbaar): kleurblok dat over pagina's kan breken
+  \newcommand{\kleurblok}[1]{\mdfsetup{backgroundcolor=#1,linewidth=0pt,innerleftmargin=4pt,innerrightmargin=4pt,innertopmargin=3pt,innerbottommargin=3pt,skipabove=6pt,skipbelow=6pt}}
+  \newenvironment{kleurkader}{\begin{mdframed}}{\end{mdframed}}%
+}
+\makeatother
 
 \paragraph{Opmerking}
 
@@ -26,11 +39,11 @@ De GitHub-repository voor deze bachelorproef staat op \url{https://github.com/Ep
 \subsection{Kader en probleemstelling}
 
 \kleurblok{kleurprobleem}
-\begin{mdframed}
+\begin{kleurkader}
 In Vlaanderen worden plastic verpakkingen, metalen verpakkingen en drankkartons samen ingezameld in de blauwe zak, het PMD-systeem. Sinds de uitbreiding van de sorteerregels komen ook bakjes, folies en tubes in aanmerking, waardoor de afvalstroom veel gevarieerder is geworden \autocite{Roosen2022}. Het sorteercentrum van Indaver in Willebroek werd volgens \textcite{DeSmet2021} in 2021 opgestart als de grootste van de nieuwe PMD-sorteerfabrieken. De installatie telt 27 optische scheiders op basis van nabij-infrarood (NIR), sorteert het afval in 14 fracties en verwerkt in twee ploegen ongeveer 65\,000 ton per jaar \autocite{DeSmet2021}. Na de optische scheiding lopen de fracties naar een sorteercabine, waar ongeveer twintig mensen de stroom manueel verfijnen \autocite{DeSmet2021}. Deze casus beperkt zich tot de PET-stroom, de stroom van verpakkingen uit polyethyleentereftalaat (PET).
 
 Ook na de optische sortering kan vervuiling in de PET-stroom terechtkomen \autocite{FostPlus2022}. Etiketten, sleeves en restanten verlagen de kwaliteit van het gerecycleerde PET \autocite{Bezeraj2025}, en volgens Fost Plus hangt de kwaliteit van het gerecycleerde materiaal af van die van de gesorteerde balen. Die kwaliteit wordt nu beoordeeld met manueel werk op basis van steekproeven \autocite{FostPlus2022}. Fost Plus, de organisatie die de sortering in opdracht geeft, testte daarom samen met Indaver een camera aan het einde van de sorteerlijn. Die nam elke minuut een foto, waarna een model onzuiverheden zocht die het sorteersysteem over het hoofd had gezien \autocite{FostPlus2022}. In 2022 beperkte de proef zich tot het herkennen van opaak PET in de stroom van transparant PET, en bleven er problemen met de belichting en de verbinding met het cloudplatform \autocite{FostPlus2022}. Voor andere vormen van vervuiling, zoals voedselresten, etiketten en sleeves van een ander materiaal, is in de bronnen die ik las geen resultaat beschreven. Cijfers over hoeveel vervuiling in de PET-stroom van Indaver aan de controle ontsnapt, zijn in die bronnen evenmin te vinden. Deelvragen DV1 en DV2 brengen dat in kaart.
-\end{mdframed}
+\end{kleurkader}
 
 Beeldherkenning kan plastic verpakkingen onderscheiden. Zo haalden lichtgewicht objectdetectiemodellen in een studie met twee klassen flessen een mAP@0,5 van meer dan 99,2\% bij het scheiden van PET- en HDPE-flessen \autocite{LightweightYOLO2026}. Overzichtsstudies wijzen tegelijk op een gebrek aan datasets uit echte installaties, op problemen bij het opschalen en op wisselende omstandigheden \autocite{Bhattarai2026}. Het is dus nog onduidelijk hoe goed beeldherkenning vervuiling binnen de PET-stroom van Indaver kan opsporen.
 
@@ -43,34 +56,34 @@ De doelgroep is het sorteercentrum van Indaver in Willebroek, in het bijzonder d
 De centrale onderzoeksvraag luidt:
 
 \kleurblok{kleurhoofdvraag}
-\begin{mdframed}
+\begin{kleurkader}
   \emph{Welke beeldherkenningsaanpak spoort de vervuiling in de PET-stroom van de sorteerinstallatie van Indaver in Willebroek het nauwkeurigst op, uitgedrukt in de gemiddelde F1-score over de vervuilingstypes?}
-\end{mdframed}
+\end{kleurkader}
 
 Om die te beantwoorden werk ik de volgende deelvragen uit.
 
 \paragraph{Probleemdomein}
 
 \kleurblok{kleurdvprobleem}
-\begin{mdframed}
+\begin{kleurkader}
 \begin{description}
   \item[DV1] Welke vormen van vervuiling komen voor in de PET-stroom (bijvoorbeeld voedselresten, etiketten en sleeves van een ander materiaal, opaak PET, vreemde voorwerpen) en hoe vaak?
   \item[DV2] Hoe verloopt de huidige kwaliteitscontrole van de PET-stroom (steekproeven en manueel nakijken), welke vervuiling ontsnapt eraan en welke kwaliteitseisen stellen de afnemers van de balen?
   \item[DV3] Welke beeldcondities gelden aan de sorteerlijn (belichting, bandsnelheid, overlap van voorwerpen) en welke eisen stelt dat aan een beeldherkenningsmodel?
 \end{description}
-\end{mdframed}
+\end{kleurkader}
 
 \paragraph{Oplossingsdomein}
 
 \kleurblok{kleurdvoplossing}
-\begin{mdframed}
+\begin{kleurkader}
 \begin{description}
   \item[DV4] Welke beeldherkenningstechnieken worden in de literatuur toegepast om plastic verpakkingen en vervuiling te herkennen, en welke prestaties rapporteren ze?
   \item[DV5] Welke openbare datasets zijn geschikt om modellen te trainen en te evalueren, rekening houdend met licentie, labels en gelijkenis met de installatie?
   \item[DV6] Hoe presteren de geselecteerde modellen op een vooraf vastgelegde testset, uitgedrukt in F1-score, precisie, recall en verwerkingstijd per beeld?
   \item[DV7] In welke mate haalt het beste model de vooraf vastgelegde succescriteria, en welke beperkingen blijven er voor een inzet bij Indaver?
 \end{description}
-\end{mdframed}
+\end{kleurkader}
 
 \subsection{Onderzoeksdoelstelling}
 
