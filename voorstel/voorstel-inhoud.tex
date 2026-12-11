@@ -1,0 +1,205 @@
+%---------- Inleiding ---------------------------------------------------------
+
+\emergencystretch=3em % voorkomt dat lange woorden de kolom inlopen
+
+\definecolor{kleurprobleem}{RGB}{255,242,153}
+\definecolor{kleurhoofdvraag}{RGB}{178,230,178}
+\definecolor{kleurdvprobleem}{RGB}{179,212,247}
+\definecolor{kleurdvoplossing}{RGB}{250,205,160}
+\newcommand{\kleurblok}[1]{\mdfsetup{backgroundcolor=#1,linewidth=0pt,innerleftmargin=4pt,innerrightmargin=4pt,innertopmargin=3pt,innerbottommargin=3pt,skipabove=6pt,skipbelow=6pt}}
+
+\paragraph{Opmerking}
+
+Dit voorstel is gebaseerd op het onderzoeksvoorstel dat ik dit academiejaar heb uitgewerkt in het kader van het vak Research Methods.
+
+\paragraph{Repository}
+
+De GitHub-repository voor deze bachelorproef staat op \url{https://github.com/EpicCarLS/BachelorProef}.
+
+\paragraph{Kleurcode}
+
+\colorbox{kleurprobleem}{concrete probleemstelling (casus)} \colorbox{kleurhoofdvraag}{hoofdonderzoeksvraag} \colorbox{kleurdvprobleem}{deelvragen probleemdomein} \colorbox{kleurdvoplossing}{deelvragen oplossingsdomein}
+
+\section{Inleiding}%
+\label{sec:inleiding}
+
+\subsection{Kader en probleemstelling}
+
+\kleurblok{kleurprobleem}
+\begin{mdframed}
+In Vlaanderen worden plastic verpakkingen, metalen verpakkingen en drankkartons samen ingezameld in de blauwe zak, het PMD-systeem. Sinds de uitbreiding van de sorteerregels komen ook bakjes, folies en tubes in aanmerking, waardoor de afvalstroom veel gevarieerder is geworden \autocite{Roosen2022}. Het sorteercentrum van Indaver in Willebroek werd volgens \textcite{DeSmet2021} in 2021 opgestart als de grootste van de nieuwe PMD-sorteerfabrieken. De installatie telt 27 optische scheiders op basis van nabij-infrarood (NIR), sorteert het afval in 14 fracties en verwerkt in twee ploegen ongeveer 65\,000 ton per jaar \autocite{DeSmet2021}. Na de optische scheiding lopen de fracties naar een sorteercabine, waar ongeveer twintig mensen de stroom manueel verfijnen \autocite{DeSmet2021}. Deze casus beperkt zich tot de PET-stroom, de stroom van verpakkingen uit polyethyleentereftalaat (PET).
+
+Ook na de optische sortering kan vervuiling in de PET-stroom terechtkomen \autocite{FostPlus2022}. Etiketten, sleeves en restanten verlagen de kwaliteit van het gerecycleerde PET \autocite{Bezeraj2025}, en volgens Fost Plus hangt de kwaliteit van het gerecycleerde materiaal af van die van de gesorteerde balen. Die kwaliteit wordt nu beoordeeld met manueel werk op basis van steekproeven \autocite{FostPlus2022}. Fost Plus, de organisatie die de sortering in opdracht geeft, testte daarom samen met Indaver een camera aan het einde van de sorteerlijn. Die nam elke minuut een foto, waarna een model onzuiverheden zocht die het sorteersysteem over het hoofd had gezien \autocite{FostPlus2022}. In 2022 beperkte de proef zich tot het herkennen van opaak PET in de stroom van transparant PET, en bleven er problemen met de belichting en de verbinding met het cloudplatform \autocite{FostPlus2022}. Voor andere vormen van vervuiling, zoals voedselresten, etiketten en sleeves van een ander materiaal, is in de bronnen die ik las geen resultaat beschreven. Cijfers over hoeveel vervuiling in de PET-stroom van Indaver aan de controle ontsnapt, zijn in die bronnen evenmin te vinden. Deelvragen DV1 en DV2 brengen dat in kaart.
+\end{mdframed}
+
+Beeldherkenning kan plastic verpakkingen onderscheiden. Zo haalden lichtgewicht objectdetectiemodellen in een studie met twee klassen flessen een mAP@0,5 van meer dan 99,2\% bij het scheiden van PET- en HDPE-flessen \autocite{LightweightYOLO2026}. Overzichtsstudies wijzen tegelijk op een gebrek aan datasets uit echte installaties, op problemen bij het opschalen en op wisselende omstandigheden \autocite{Bhattarai2026}. Het is dus nog onduidelijk hoe goed beeldherkenning vervuiling binnen de PET-stroom van Indaver kan opsporen.
+
+\subsection{Doelgroep}
+
+De doelgroep is het sorteercentrum van Indaver in Willebroek, in het bijzonder de medewerkers die de kwaliteit van de PET-stroom opvolgen en beslissen over automatisering. Fost Plus is opdrachtgever van de sortering en vormt de context.
+
+\subsection{Onderzoeksvragen}
+
+De centrale onderzoeksvraag luidt:
+
+\kleurblok{kleurhoofdvraag}
+\begin{mdframed}
+  \emph{Welke beeldherkenningsaanpak spoort de vervuiling in de PET-stroom van de sorteerinstallatie van Indaver in Willebroek het nauwkeurigst op, uitgedrukt in de gemiddelde F1-score over de vervuilingstypes?}
+\end{mdframed}
+
+Om die te beantwoorden werk ik de volgende deelvragen uit.
+
+\paragraph{Probleemdomein}
+
+\kleurblok{kleurdvprobleem}
+\begin{mdframed}
+\begin{description}
+  \item[DV1] Welke vormen van vervuiling komen voor in de PET-stroom (bijvoorbeeld voedselresten, etiketten en sleeves van een ander materiaal, opaak PET, vreemde voorwerpen) en hoe vaak?
+  \item[DV2] Hoe verloopt de huidige kwaliteitscontrole van de PET-stroom (steekproeven en manueel nakijken), welke vervuiling ontsnapt eraan en welke kwaliteitseisen stellen de afnemers van de balen?
+  \item[DV3] Welke beeldcondities gelden aan de sorteerlijn (belichting, bandsnelheid, overlap van voorwerpen) en welke eisen stelt dat aan een beeldherkenningsmodel?
+\end{description}
+\end{mdframed}
+
+\paragraph{Oplossingsdomein}
+
+\kleurblok{kleurdvoplossing}
+\begin{mdframed}
+\begin{description}
+  \item[DV4] Welke beeldherkenningstechnieken worden in de literatuur toegepast om plastic verpakkingen en vervuiling te herkennen, en welke prestaties rapporteren ze?
+  \item[DV5] Welke openbare datasets zijn geschikt om modellen te trainen en te evalueren, rekening houdend met licentie, labels en gelijkenis met de installatie?
+  \item[DV6] Hoe presteren de geselecteerde modellen op een vooraf vastgelegde testset, uitgedrukt in F1-score, precisie, recall en verwerkingstijd per beeld?
+  \item[DV7] In welke mate haalt het beste model de vooraf vastgelegde succescriteria, en welke beperkingen blijven er voor een inzet bij Indaver?
+\end{description}
+\end{mdframed}
+
+\subsection{Onderzoeksdoelstelling}
+
+Het concrete eindresultaat is een proof-of-concept met een gedocumenteerde vergelijking van minstens twee beeldherkenningsmodellen voor het opsporen van vervuiling in de PET-stroom, aangevuld met een advies voor Indaver. Het gebruiksscenario is ondersteuning van de medewerkers in de sorteercabine: het model waarschuwt, de medewerker beslist. Het model sorteert dus niet zelfstandig uit. Daarom wegen een gemiste vervuiling en een vals alarm in de beoordeling even zwaar, en dat vertaalt zich in de F1-score als primaire maat.
+
+Het onderzoek is geslaagd als aan de volgende criteria voldaan wordt:
+
+\begin{itemize}
+  \item voor minstens drie vervuilingstypes worden precisie, recall en F1-score gemeten op een testset met minstens 50 gelabelde voorwerpen per type, die niet voor de training of het afstellen van de modellen is gebruikt;
+  \item het beste model haalt een gemiddelde F1-score (het ongewogen gemiddelde over de vervuilingstypes) van minstens 0,80, met een 95\%-betrouwbaarheidsinterval, en scoort significant beter dan het basismodel uit de methodologie;
+  \item ik leg de drempel van 0,80 vóór de eerste metingen vast in de repository en pas hem enkel aan na schriftelijke goedkeuring van de promotor.
+\end{itemize}
+
+De drempel van 0,80 is een ambitieuze maar haalbare doelstelling voor ondersteunende waarschuwingen. Ter vergelijking haalde het prototype van \textcite{Almtireen2025} in een gecontroleerde omgeving een precisie van 0,90 en een recall van 0,80. De gemiddelde F1-score is de primaire maat omdat ze precisie en recall even zwaar laat wegen, en omdat elk vervuilingstype even zwaar telt, ook als het zeldzaam is. Precisie, recall, mAP en verwerkingstijd per beeld rapporteer ik als secundaire maten.
+
+\paragraph{Wat telt als een gevonden voorwerp?}
+Alle aanpakken worden beoordeeld op dezelfde eenheid. Een voorwerp is één PET-verpakking (fles of bakje) of één vreemd voorwerp in de stroom. Per voorwerp en per vervuilingstype dat zichtbaar is, tekent de annotator één kader rond het volledige voorwerp, en niet enkel rond de plek van het etiket of de rest. Een verpakking met twee types krijgt dus twee kaders met elk een eigen label. Een voorspelling telt als correct gevonden als het type klopt en het voorspelde kader minstens 50\% overlapt met het gelabelde kader. Voorwerpen die voor meer dan de helft verborgen zijn, krijgen het label ``onduidelijk'' en tellen niet mee. De vervuilingstypes zijn:
+
+\begin{enumerate}
+  \item opaak PET (niet-transparante verpakking in de transparante stroom);
+  \item een volledig omhullende sleeve of groot etiket uit een ander materiaal;
+  \item zichtbare restanten van voedsel of vloeistof;
+  \item een vreemd voorwerp (een ander materiaal of een niet-PET-verpakking).
+\end{enumerate}
+
+Een type met te weinig voorbeelden voor de testset van 50 voorwerpen wordt samengevoegd met een verwant type of weggelaten, maar er blijven er minstens drie over. Een tweede persoon (bij voorkeur een medewerker van Indaver) labelt blind een steekproef van 10\% van de beelden. Ik bereken de overeenkomst met Cohens kappa en streef naar minstens 0,60. Een operationeel systeem voor de volledige installatie valt buiten het bereik van dit onderzoek.
+
+%---------- Stand van zaken ---------------------------------------------------
+
+\section{Literatuurstudie}%
+\label{sec:literatuurstudie}
+
+\subsection{Probleemdomein: de PMD-sortering en de PET-stroom}
+
+De uitbreiding van het PMD-systeem verhoogde zowel de hoeveelheid als de diversiteit van de ingezamelde stroom \autocite{Roosen2022}. Het residu door sorteerfouten bij de burger bedroeg in 2024 volgens \textcite{OVAM2025} 13\% van de inhoud van de PMD-zak. Dat is een fout bij de inzameling en niet bij de sorteerinstallatie. Voor dit voorstel is vooral relevant wat na de optische sortering in de PET-stroom overblijft. Bij Indaver verfijnen medewerkers de stroom daarna manueel in de sorteercabine \autocite{DeSmet2021}. Fost Plus onderzoekt met een camera of kunstmatige intelligentie onzuiverheden kan opsporen die aan het sorteersysteem ontsnappen \autocite{FostPlus2022}. Waarom die zuiverheid telt, blijkt uit het overzichtsartikel van \textcite{Bezeraj2025}. Zij onderscheiden verschillende vormen van contaminatie bij de mechanische recyclage van PET, waaronder vocht, etiketten en kleefstoffen, deeltjes, andere polymeren en pigmenten. Etiketten en sleeves uit materialen zoals LDPE, PVC, PS en PETG kunnen op de verpakkingen blijven zitten, de sorteernauwkeurigheid verstoren en de eigenschappen van het gerecycleerde PET verlagen. PVC-etiketten veroorzaken bovendien problemen bij de extrusie. Dezelfde auteurs merken op dat handmatig sorteren nog steeds een belangrijke rol speelt, dat NIR minder geschikt is voor donkere kunststoffen en dat optisch sorteren beperkt is bij sterk vervuilde verpakkingen.
+
+\subsection{Oplossingsdomein: beeldherkenning voor afvalsortering}
+
+\textcite{Bhattarai2026} geven een systematisch overzicht van 112 studies over AI-gebaseerde classificatie van plastic afval. Ze bespreken convolutionele netwerken, YOLO-architecturen en transformer-modellen, ook in combinatie met spectroscopie zoals NIR. \textcite{Almtireen2025} combineren een transportband, een programmeerbare logische controller en een YOLO-model voor het sorteren van blikjes, papier en plastic flessen in een gecontroleerde omgeving. \textcite{LightweightYOLO2026} tonen aan dat lichtgewicht YOLO-modellen een beeld van 640 bij 640 pixels in ongeveer 38 ms op een CPU verwerken bij het scheiden van PET- en HDPE-flessen.
+
+Die studies richten zich vooral op het onderscheiden van verschillende materialen. Het opsporen van vervuiling \emph{binnen} een stroom die al uit PET bestaat, in varianten zoals restanten, etiketten en sleeves, komt in de gelezen bronnen minder aan bod. Dit voorstel richt zich op die lacune. \textcite{Tamin2025} publiceren een dataset met RGB- en nabij-infraroodbeelden van plastic afval. Of die of een andere openbare dataset geschikt is voor dit onderzoek, wordt in deelvraag DV5 onderzocht.
+
+%---------- Methodologie ------------------------------------------------------
+\section{Methodologie}%
+\label{sec:methodologie}
+
+Het onderzoek is een vergelijkende studie met een proof-of-concept en verloopt in zes fasen (Tabel~\ref{tab:fasen}). De planning per week staat in Tabel~\ref{tab:planning}.
+
+\paragraph{Fase 1: probleemanalyse (DV1 tot DV3).}
+In overleg met de co-promotor breng ik de vervuilingstypes in kaart, bekijk ik hoe de kwaliteitscontrole nu verloopt, welke kwaliteitseisen de afnemers stellen en welke beeldcondities aan de lijn gelden, zoals belichting, bandsnelheid en camerapositie. Methoden: observatie tijdens één bezoek, gesprekken met medewerkers en de co-promotor, en analyse van beschikbare documenten. Voor DV1 (``hoe vaak'') tel ik de types op de gelabelde beelden van fase 3. \emph{Deliverable:} een lijst van vervuilingstypes met definitie en voorbeeldbeelden, en een beschrijving van de beeldcondities.
+
+\paragraph{Fase 2: literatuurstudie (DV4 en DV5).}
+Ik selecteer bronnen met de CRAAP-test en vat per aanpak samen welke prestaties gerapporteerd worden en onder welke omstandigheden. Ik beoordeel openbare datasets op licentie, labels en gelijkenis met de installatie. \emph{Deliverable:} een vergelijkingstabel van technieken en datasets.
+
+\paragraph{Fase 3: dataverzameling en annotatie.}
+Als Indaver of Fost Plus beelden van de camera aan de sorteerlijn beschikbaar stelt, gebruik ik die. De toegang is nog niet bevestigd, en met één foto per minuut levert de camera per dag een beperkt aantal beelden op. Daarom is er een beslismoment: heb ik uiterlijk woensdag 17 februari 2027 geen toegang, dan schakel ik over op de fallback. Die bestaat uit eigen opnames van PET-verpakkingen met de vier vervuilingstypes op een band of vlakke ondergrond, met meerdere belichtingen, overlap en wisselende achtergronden, aangevuld met openbare datasets waarvan ik de licentie en de herkomst controleer. De fallback is een haalbaarheidsstudie onder gecontroleerde omstandigheden. De conclusies gelden dan voor die opstelling en niet als bewijs voor de sorteerlijn van Indaver. Ik streef naar minstens 300 gelabelde voorwerpen per type voor de training en 50 per type voor de testset. Annotatie gebeurt met een open-source annotatietool volgens de regels in de doelstelling.
+
+\paragraph{Splitsing van de data.}
+Ik verdeel de data in 70\% training, 15\% validatie en 15\% test. De verdeling gebeurt per groep, zodat beelden van dezelfde dag, dezelfde opnamesessie of hetzelfde fysieke voorwerp in dezelfde set terechtkomen. Zo komt hetzelfde voorwerp niet in training en test voor. Binnen die groepen verdeel ik zo dat elk type in elke set voorkomt. Ik controleer met perceptual hashing op bijna-duplicaten tussen de sets. Data-augmentatie pas ik alleen toe op de trainingsset. Ik stel hyperparameters enkel af op de validatieset en gebruik de testset eenmalig, aan het einde. Ik leg de verdeling vast voor ik modellen train.
+
+\paragraph{Fase 4: modelontwikkeling (DV6).}
+Ik vergelijk minstens twee objectdetectiemodellen met transfer learning, bijvoorbeeld twee lichtgewicht YOLO-varianten van verschillende grootte. Zo is de vergelijking eerlijk, want beide modellen produceren kaders en worden op dezelfde eenheid beoordeeld. Als basismodel train ik het kleinste model vanaf nul, zonder voorgetrainde gewichten. Hyperparameters en data-augmentatie pas ik op alle modellen op dezelfde manier toe. \emph{Deliverable:} getrainde modellen en reproduceerbare scripts in een versiebeheerde repository.
+
+\paragraph{Fase 5: evaluatie (DV6 en DV7).}
+Ik meet de F1-score per vervuilingstype en gemiddeld over de types (primaire maat), aangevuld met precisie, recall, mAP en verwerkingstijd per beeld op de testset. Elk model train ik met vijf verschillende willekeurige startwaarden en ik rapporteer het gemiddelde en de standaardafwijking. Op de testset bereken ik met bootstrapping een 95\%-betrouwbaarheidsinterval op de F1-score en toets ik het verschil tussen twee modellen met een gepaarde bootstrap. Als extra onderzoeksonderdeel maak ik een leercurve: ik train met 25, 50 en 100\% van de trainingsdata om te zien hoeveel data nodig is. Daarna analyseer ik de fouten per vervuilingstype (gemist, verward met een ander type, vals alarm). \emph{Deliverable:} resultatentabellen, grafieken en een foutenanalyse.
+
+\paragraph{Fase 6: rapportering.}
+Ik schrijf de bachelorproef, maak de poster, bereid de verdediging voor en bespreek de beperkingen en aanbevelingen voor Indaver.
+
+\paragraph{Tools.}
+Python met PyTorch en de bibliotheek Ultralytics (licentie AGPL-3.0), een annotatietool zoals CVAT of Label Studio, Git voor versiebeheer en LaTeX voor de rapportering. Voor de training gebruik ik een computer met GPU of een gratis cloudomgeving.
+
+\paragraph{Praktische afspraken en ethiek.}
+Als ik ter plaatse bij Indaver werk of vertrouwelijke gegevens gebruik, regel ik vóór de start de bachelorproefovereenkomst en eventueel het formulier voor vertrouwelijkheid. Beelden van Indaver komen niet in de publieke repository. Personen die toevallig in beeld komen, worden verwijderd of onherkenbaar gemaakt. Ik volg de veiligheidsregels op de site.
+
+\paragraph{Risico's.}
+\begin{itemize}
+  \item \emph{Geen toegang tot beelden van Indaver:} beslismoment op 17 februari 2027 en overstap op de fallback met beperkte conclusies.
+  \item \emph{Te weinig voorbeelden van een type:} samenvoegen of weglaten van types, met minstens drie types over.
+  \item \emph{Onbetrouwbare labels:} een tweede beoordelaar op een steekproef en Cohens kappa.
+  \item \emph{Te weinig tijd (één dag per week):} een minimaal resultaat (één model, één basismodel, drie types) staat vast, al de rest is uitbreiding.
+\end{itemize}
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}p{0.34\columnwidth}p{0.58\columnwidth}@{}}
+    \hline
+    \textbf{Fase} & \textbf{Deliverable} \\ \hline
+    1. Probleemanalyse & Vervuilingstypes en beeldcondities \\
+    2. Literatuurstudie & Vergelijkingstabel van technieken en datasets \\
+    3. Data & Geannoteerde dataset met richtlijnen \\
+    4. Modellen & Getrainde modellen en scripts \\
+    5. Evaluatie & Resultaten en foutenanalyse \\
+    6. Rapportering & Bachelorproef, poster en verdediging \\ \hline
+  \end{tabular}
+  \caption{Fasen en deliverables.}
+  \label{tab:fasen}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}p{0.31\columnwidth}p{0.61\columnwidth}@{}}
+    \hline
+    \textbf{Periode} & \textbf{Werk (één woensdag per week)} \\ \hline
+    Vóór 8 februari & Fase 2 (literatuur), definitie van de types, contact met Indaver \\
+    Week 1 tot 2 (10 en 17 februari) & Fase 1; beslismoment datatoegang op 17 februari \\
+    Week 3 tot 5 (24 februari tot 10 maart) & Fase 3: data verzamelen en annoteren, splitsing vastleggen; op 1 maart draft met inleiding, literatuurstudie, methodologie en referentielijst indienen \\
+    Week 6 tot 9 (17 maart tot 7 april) & Fase 4: modellen trainen \\
+    Week 10 tot 12 (14 tot 28 april) & Fase 5: evaluatie, leercurve en foutenanalyse; resultaten uitschrijven voor de finale draft op 3 mei \\
+    Week 13 tot 16 (5 tot 26 mei) & Fase 6: feedback verwerken, poster, indienen op 28 mei \\ \hline
+  \end{tabular}
+  \caption{Planning per woensdag, uitgaand van de start van de stage op 8 februari 2027. De data van de drafts en de indiening komen uit de officiële tijdslijn.}
+  \label{tab:planning}
+\end{table}
+
+%---------- Verwachte resultaten ----------------------------------------------
+\section{Verwacht resultaat, conclusie}%
+\label{sec:verwachte_resultaten}
+
+Ik verwacht dat beide aanpakken opaak PET en duidelijk zichtbare vreemde voorwerpen goed herkennen, en dat moeilijker types zoals dunne etiketten en transparante restanten een lagere F1-score opleveren. Dit is een hypothese op basis van de literatuur en niet van eigen metingen. Ze steunt op bestaand onderzoek waarin hoge scores worden behaald bij duidelijk verschillende klassen \autocite{LightweightYOLO2026} en tegelijk wijst op problemen onder realistische omstandigheden \autocite{Bhattarai2026}.
+
+De resultaten presenteer ik in drie vormen:
+
+\begin{itemize}
+  \item een staafdiagram met de vervuilingstypes op de x-as en de F1-score (tussen 0 en 1) op de y-as, per model en met foutbalken voor het betrouwbaarheidsinterval, aangevuld met een tabel met precisie en recall per type;
+  \item een spreidingsdiagram met de verwerkingstijd per beeld in milliseconden op de x-as en mAP op de y-as, met één punt per model;
+  \item een verwarringsmatrix per model.
+\end{itemize}
+
+Als de hypothese bevestigd wordt, is de conclusie dat beeldherkenning een deel van de vervuiling betrouwbaar kan opsporen en zo de manuele controle kan ondersteunen, maar niet alle types met dezelfde betrouwbaarheid. Indaver krijgt daarmee een onderbouwde basis om te beslissen of een uitbreiding van de bestaande camerameting zinvol is. Vallen de resultaten anders uit, dan onderzoek ik waarom, bijvoorbeeld door te kijken naar de datakwaliteit of de beeldcondities.
